@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b82a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Latihan menyimak (聴解) JLPT N5 tema hobi: 5 soal pilihan ganda dengan audio bahasa Jepang.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="聴解 N5 – 趣味 (Apa Hobimu?)">
+<meta property="og:description" content="Latihan menyimak bahasa Jepang JLPT N5. Buka lewat Safari atau Chrome, tanpa instal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎌%3C/text%3E%3C/svg%3E">
+<title>日本語の教室 – 聴解 N5 趣味</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#e3f1fc;--bg2:#fbf7ee;--card:#fff;--ink:#2b3354;--mut:#6b7494;--pri:#3b82a8;--chip:#e6f0fb;--line:#dfe8f6;--ok:#d9f5e3;--okb:#2fa866;--no:#fde2e4;--nob:#d64550;--btn:#f4b43f;--btnd:#d9962a;--mk:#fff0b8;--hill:#e4f1dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16233a;--bg2:#1c1b24;--card:#232a42;--ink:#e8ecfa;--mut:#a3adcc;--pri:#7cc4e8;--chip:#2c3656;--line:#37426a;--ok:#1f4a34;--no:#552a30;--mk:#6b5a1c;--hill:#22342e}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Nunito","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2) 60%) fixed;background-color:var(--bg2);position:relative;overflow-x:hidden}
+body::after{content:"";position:fixed;left:-10%;right:-10%;bottom:-120px;height:220px;background:radial-gradient(ellipse at 30% 100%,var(--hill) 60%,transparent 61%),radial-gradient(ellipse at 80% 100%,var(--hill) 55%,transparent 56%);pointer-events:none;z-index:0}
+.petal{position:fixed;top:-20px;width:12px;height:12px;border-radius:12px 0 12px 0;background:#f8c9d4;opacity:.7;animation:fall 12s linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(360deg)}}
+header,main{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--card);flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6ec6e8,#5ccfae);display:grid;place-items:center;font-size:22px}
+.ttl b{display:block;font-size:18px}.ttl small{color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--pri);font:700 15px inherit;font-family:inherit;padding:8px 12px;border-radius:12px;cursor:pointer}
+nav button.go{background:var(--btn);color:#4a3200;box-shadow:0 4px 0 var(--btnd)}
+main{max-width:900px;margin:18px auto;padding:0 16px 60px}
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 8px 24px rgba(60,90,140,.12);margin-bottom:18px}
+.top{display:flex;gap:12px;align-items:center}
+.chip{background:var(--chip);color:var(--pri);font-weight:800;padding:8px 16px;border-radius:99px;font-size:14px;display:inline-block}
+.bar{height:12px;background:var(--chip);border-radius:9px;margin:14px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6ec6e8,#5ccfae);transition:width .3s}
+.dots{display:flex;gap:6px}.dots span{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.dots .d1{background:var(--okb)}.dots .d0{background:var(--nob)}.dots .cur{background:var(--pri)}
+.score{text-align:right;color:var(--mut);font-weight:800;margin-top:6px}.score b{color:var(--nob)}
+.q{display:flex;gap:20px;align-items:flex-start}
+.pic{flex:none;width:110px;height:110px;border-radius:22px;background:linear-gradient(#e8f2fb,#fbf1dc);display:grid;place-items:center;font-size:60px}
+.tag{display:inline-block;background:#6bb7e6;color:#fff;font-weight:800;padding:4px 14px;border-radius:99px;font-size:13px}
+.q h2{margin:8px 0 0;font-size:21px;line-height:1.4}
+.player{display:flex;align-items:center;gap:14px;background:var(--chip);border-radius:20px;padding:12px;margin-top:14px}
+.play{width:56px;height:56px;flex:none;border:0;border-radius:50%;background:var(--btn);box-shadow:0 4px 0 var(--btnd);font-size:24px;cursor:pointer;color:#4a3200}
+.play:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pinfo b{display:block}.pinfo small{color:var(--mut)}
+.wave{display:flex;gap:3px;align-items:end;height:20px;margin-top:4px}.wave i{width:4px;height:6px;background:var(--pri);border-radius:2px}
+.on .wave i{animation:w .7s infinite ease-in-out}.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes w{50%{height:20px}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;font:600 17px inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.opt i{font-style:normal;font-weight:800;font-size:14px;width:36px;height:36px;border-radius:12px;background:var(--chip);color:var(--pri);display:grid;place-items:center;flex:none}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.no{background:var(--no);border-color:var(--nob)}
+.fb{border-radius:18px;padding:14px;margin-top:14px;line-height:1.6}.fb.ok{background:var(--ok)}.fb.no{background:var(--no)}
+.fb .t{font-weight:800;font-size:18px}
+.tr{background:var(--chip);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15px}.tr p{margin:4px 0}.tr b{color:var(--pri)}
+.foot{display:flex;justify-content:space-between}
+.pill{border:0;border-radius:99px;padding:16px 28px;font:800 17px inherit;font-family:inherit;cursor:pointer}
+.pill.w{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.pill.y{background:var(--btn);color:#4a3200;box-shadow:0 4px 0 var(--btnd)}
+.pill:disabled{opacity:.45;cursor:not-allowed}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.w{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px}
+.w .e{font-size:30px}.w b{font-size:18px}.w small{display:block;color:var(--mut)}
+.w button,.sm{margin-left:auto;border:0;background:var(--chip);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font:700 15px inherit;font-family:inherit}
+.pat{border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.pat li{margin:6px 0;font-size:17px}
+mark{background:var(--mk);color:inherit;border-radius:6px;padding:0 4px}
+.dl p{margin:8px 0;font-size:18px}.dl b{display:inline-block;min-width:54px;color:var(--pri)}
+.hide{filter:blur(7px);user-select:none}
+.res{text-align:center}.res .big{font-size:60px;font-weight:800;color:var(--pri)}
+table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid var(--line);padding:8px}
+.home{text-align:center;padding:40px 22px}.home .logo{margin:0 auto 14px;width:84px;height:84px;font-size:44px;border-radius:26px}
+.warn{background:var(--no);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}.q{flex-direction:column}.foot .pill{padding:14px 20px}}
+</style></head><body>
+<span class="petal" style="left:10%;animation-delay:0s"></span><span class="petal" style="left:35%;animation-delay:4s"></span><span class="petal" style="left:60%;animation-delay:8s"></span><span class="petal" style="left:85%;animation-delay:2s"></span>
+<header>
+ <div class="logo">🎌</div>
+ <div class="ttl"><b>日本語の教室</b><small>聴解 N5 · 趣味 (Apa Hobimu?)</small></div>
+ <nav><button onclick="vocab()">Kosakata</button><button onclick="pola()">Pola</button><button onclick="dialog()">Dialog</button><button class="go" onclick="start()">Latihan 聴解</button></nav>
+</header>
+<main><div id="warn" class="warn" style="display:none">Suara bahasa Jepang tidak tersedia di peramban ini (misalnya peramban bawaan WhatsApp). Buka tautan ini di <b>Safari</b> atau <b>Chrome</b>. <button class="sm" style="margin:6px 0 0;display:block" onclick="cp()">Salin tautan</button></div><div id="app"></div></main>
+<script>
+const V=[["映画を見る","えいがをみる","Menonton film","🎬"],["音楽を聞く","おんがくをきく","Mendengarkan musik","🎧"],["本を読む","ほんをよむ","Membaca buku","📖"],["料理をする","りょうりをする","Memasak","🍳"],["旅行をする","りょこうをする","Bepergian","🧳"],["テニスをする","テニスをする","Bermain tenis","🎾"],["ゲームをする","ゲームをする","Bermain gim","🎮"],["バドミントンをする","バドミントンをする","Bermain bulu tangkis","🏸"],["野球をする","やきゅうをする","Bermain bisbol","⚾"],["おいしいものを食べる","おいしいものをたべる","Makan makanan enak","🍜"],["写真を撮る","しゃしんをとる","Memotret","📷"],["ピアノを弾く / ギターを弾く","ピアノをひく / ギターをひく","Bermain piano / gitar","🎹"],["おしゃべりをする","おしゃべりをする","Mengobrol","💬"],["寝る","ねる","Tidur","😴"],["ゴロゴロする","ゴロゴロする","Bermalas-malasan, bersantai","🛋️"]];
+const P=[["Menanyakan hobi",["趣味は 何ですか。","好きなことは 何ですか。"]],["Menjawab hobi",["趣味は + KK bentuk kamus + ことです。","Contoh: 趣味は 映画を 見ることです。"]],["Menyatakan kesukaan",["KK bentuk kamus + のが 好きです。 Contoh: 本を 読むのが 好きです。","KB + が 好きです。 Contoh: テニスが 好きです。"]],["Frekuensi dan tempat",["毎週 / たいてい + tempat + で + KB + を します。","Contoh: 毎週、体育館で バドミントンを します。"]]];
+const D=[["石川","クンさん、趣味は何ですか。"],["クン","バドミントンをすることです。<mark>毎週</mark>、体育館<mark>で</mark>バドミントンをします。"],["石川","いいですね。エコさんは？"],["エコ","アニメを見るのが好きです。<mark>たいてい</mark>、家で見ます。<mark>ゆっくりするのが好きです</mark>。"],["クン","石川さんの趣味は何ですか。"],["石川","キャッチボールが好きです。公園で野球もします。"]];
+const Q=[
+{em:"🎬",tag:"会話",lines:[["A","趣味は何ですか。"],["B","映画を見ることです。"]],q:"Dengarkan dialog. Apa hobi B?",o:["Membaca buku","Menonton film","Memasak","Tidur"],a:1,ex:"B menjawab 趣味は 映画を 見ることです (hobiku menonton film). Pola: 趣味は + kata kerja bentuk kamus + ことです.",tr:["A：趣味は何ですか。 (Apa hobimu?)","B：映画を見ることです。 (Hobiku menonton film.)"]},
+{em:"🍳",tag:"独話",lines:[["","私の趣味は料理をすることです。毎週、日曜日に家で料理をします。"]],q:"Dengarkan penutur. Apa hobinya dan di mana ia melakukannya?",o:["Memasak, di taman","Bepergian, di rumah","Memasak, di rumah","Memotret, di taman"],a:2,ex:"料理をする = memasak, dan 家で = di rumah. Partikel で menunjukkan tempat kegiatan. 毎週 = setiap minggu.",tr:["私の趣味は料理をすることです。毎週、日曜日に家で料理をします。","(Hobiku memasak. Setiap hari Minggu aku memasak di rumah.)"]},
+{em:"🎾",tag:"会話",lines:[["A","好きなことは何ですか。"],["B","テニスが好きです。たいてい、公園でします。"]],q:"Dengarkan dialog. Di mana B biasanya bermain tenis?",o:["Di gimnasium","Di rumah","Di sekolah","Di taman"],a:3,ex:"B mengatakan たいてい、公園で (biasanya di taman). 公園 = taman, 体育館 = gimnasium.",tr:["A：好きなことは何ですか。 (Apa yang kamu suka?)","B：テニスが好きです。たいてい、公園でします。 (Aku suka tenis. Biasanya main di taman.)"]},
+{em:"⚾",tag:"会話",lines:[["クン","石川さん、趣味は何ですか。"],["石川","野球が好きです。公園でキャッチボールもします。"]],q:"Dengarkan dialog. Apa yang 石川 lakukan di taman selain bisbol?",o:["Bermain lempar tangkap (キャッチボール)","Bermain bulu tangkis","Bermain piano","Memotret"],a:0,ex:"石川 menyebut 野球 (bisbol) dan 公園でキャッチボールもします (juga bermain lempar tangkap di taman).",tr:["クン：石川さん、趣味は何ですか。 (Ishikawa, apa hobimu?)","石川：野球が好きです。公園でキャッチボールもします。 (Aku suka bisbol. Aku juga main lempar tangkap di taman.)"]},
+{em:"🎹",tag:"独話",lines:[["","ピアノをひくのが好きです。"]],q:"Dengarkan penutur. Apa yang ia sukai?",o:["Mendengarkan musik","Mengobrol","Bermain gim","Bermain piano"],a:3,ex:"ピアノをひく = bermain piano. Pola: kata kerja bentuk kamus + のが 好きです (suka melakukan ...).",tr:["ピアノをひくのが好きです。 (Aku suka bermain piano.)"]}];
+const L=["A","B","C","D"],MAX=2,N=Q.length;
+const $=id=>document.getElementById(id);
+const app=h=>{$("app").innerHTML=h;window.scrollTo(0,0)};
+let cur,score,plays,answered,res,playing=false,voice=null;
+const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+if(!TTS)$("warn").style.display="block";
+function cp(){const u=location.href;const ok=()=>alert("Tautan disalin. Tempel di Safari atau Chrome.");if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>prompt("Salin tautan ini:",u));else prompt("Salin tautan ini:",u)}
+function pv(){if(!TTS)return;const v=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));voice=v.find(x=>/kyoko|o-ren|google|female/i.test(x.name))||v[0]||null}
+if(TTS){pv();speechSynthesis.onvoiceschanged=pv}
+function stop(){playing=false;if(TTS)speechSynthesis.cancel()}
+function speak(lines,done){
+ if(!TTS){done&&done();return}
+ stop();playing=true;let k=0;
+ const go=()=>{if(!playing)return;if(k>=lines.length){playing=false;done&&done();return}
+  const t=lines[k][1].replace(/<[^>]+>/g,""),s=lines[k][0],u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(voice)u.voice=voice;u.rate=.85;
+  u.pitch=(s==="A"||s==="石川")?1.25:s===""?1:.85;u.onend=()=>{k++;setTimeout(go,350)};u.onerror=()=>{k++;go()};speechSynthesis.speak(u)};
+ go();
+}
+function say(t){speak([["",t.split(" / ")[0]]])}
+function home(){stop();app(`<div class="card home"><div class="logo">🎌</div><h1 style="margin:0">趣味</h1><p style="font-size:20px;font-weight:800">“Apa Hobimu?”</p><p style="color:var(--mut)">Belajar kosakata, pola kalimat, dan dialog, lalu uji kemampuan menyimak (聴解) JLPT N5 dengan 5 soal pilihan ganda.</p><button class="pill y" onclick="vocab()">Start</button> <button class="pill w" onclick="start()">Langsung latihan 聴解</button></div>`)}
+function vocab(){stop();app(`<div class="card"><span class="chip">Kosakata Hobi · 15 kegiatan</span><p style="color:var(--mut)">Tekan 🔊, dengarkan, lalu tirukan.</p><div class="list">${V.map((w,k)=>`<div class="w"><span class="e">${w[3]}</span><div><b>${w[0]}</b><small>${w[1]} · ${w[2]}</small></div><button onclick="say(V[${k}][1])" aria-label="Dengar">🔊</button></div>`).join("")}</div></div>`)}
+function pola(){stop();app(`<div class="card"><span class="chip">Pola Kalimat · 4 kelompok</span><div style="margin-top:14px">${P.map((p,k)=>`<div class="pat"><b>${"abcd"[k]}. ${p[0]}</b><ul>${p[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>`)}
+function dialog(){stop();app(`<div class="card dl"><span class="chip">Dialog Audio</span><p style="color:var(--mut)">Putar audio dulu tanpa teks; teks muncul setelah selesai. Pola ditandai warna.</p><button class="pill y" onclick="speak(D,()=>$('tx').classList.remove('hide'))">▶ Putar dialog</button><div id="tx" class="hide" style="margin-top:16px">${D.map(d=>`<p><b>${d[0]}</b>${d[1]}</p>`).join("")}</div></div>`)}
+function start(){cur=0;score=0;res=[];render()}
+function render(){
+ const q=Q[cur];plays=MAX;answered=false;stop();
+ const dots=Q.map((_,k)=>`<span class="${k<res.length?(res[k]?"d1":"d0"):k===cur?"cur":""}"></span>`).join("");
+ app(`<div class="card"><div class="top"><span class="chip">聴解 · Pilihan Ganda</span><b style="color:var(--pri)">${cur+1} <span style="color:var(--mut)">/ ${N}</span></b></div>
+ <div class="bar"><i style="width:${cur/N*100}%"></i></div><div class="dots">${dots}</div><div class="score">Skor <b id="sc">${score}</b> / ${N} poin</div></div>
+ <div class="card"><div class="q"><div class="pic">${q.em}</div><div><span class="tag">聴解 · ${q.tag}</span><h2>${q.q}</h2>
+ <div class="player" id="pl"><button class="play" id="pb" onclick="play()" aria-label="Putar audio">▶</button><div class="pinfo"><b id="pt">Putar audio</b><small id="pc">Sisa putaran: ${plays}×</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
+ <div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="pick(${k})"><i>${L[k]}</i><span>${o}</span></button>`).join("")}</div><div id="fb"></div></div>
+ <div class="foot"><button class="pill w" onclick="if(confirm('Keluar dari latihan?'))home()">Keluar</button><button class="pill y" id="nx" disabled onclick="next()">${cur===N-1?"Lihat nilai akhir":"Soal berikutnya →"}</button></div>`);
+}
+function play(){
+ if(plays<1||playing)return;plays--;const pb=$("pb");pb.disabled=true;$("pl").classList.add("on");$("pt").textContent="Sedang memutar…";$("pc").textContent=`Sisa putaran: ${plays}×`;
+ speak(Q[cur].lines,()=>{$("pl").classList.remove("on");$("pt").textContent=plays?"Putar lagi":"Audio habis";pb.disabled=plays<1;pb.textContent=plays?"↻":"✓"});
+}
+function pick(k){
+ if(answered)return;answered=true;stop();$("pl").classList.remove("on");$("pb").disabled=true;
+ const q=Q[cur],ok=k===q.a;res.push(ok);if(ok)score++;
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+ $("sc").textContent=score;
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><div class="t">${ok?"Benar! 🎉 +1 poin":"Kurang tepat 😅"}</div><div><b>Jawaban benar: ${L[q.a]}. ${q.o[q.a]}</b></div><div style="margin-top:6px"><b>Pembahasan:</b> ${q.ex}</div><div class="tr"><b>Transkrip</b>${q.tr.map(t=>`<p>${t}</p>`).join("")}</div></div>`;
+ $("nx").disabled=false;$("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){if(cur<N-1){cur++;render()}else finish()}
+function finish(){
+ const n=Math.round(score/N*100),ok=n>=75;
+ app(`<div class="card res"><span class="chip">Nilai Akhir</span><div class="big">${n}</div><p style="font-size:18px;font-weight:800;margin:6px 0">${score} benar dari ${N} soal</p>
+ <p>${ok?"Tuntas ✅ すごい！ Kamu hebat!":"Belum tuntas (minimal 75 / 4 benar). がんばって！"}</p>
+ <table>${Q.map((q,k)=>`<tr><td>Soal ${k+1}</td><td>${res[k]?"✅ Benar":"❌ Salah"}</td><td style="color:var(--mut)">${L[q.a]}. ${q.o[q.a]}</td></tr>`).join("")}</table>
+ <p style="margin-top:18px"><button class="pill y" onclick="start()">↻ Ulangi</button> <button class="pill w" onclick="home()">Beranda</button></p></div>`);
+}
+home();
+</script></body></html>
