@@ -73,6 +73,7 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 .home{text-align:center;padding:40px 22px}.home .logo{margin:0 auto 14px;width:84px;height:84px;font-size:44px;border-radius:26px}
 .warn{background:var(--no);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 @media(max-width:640px){.opts{grid-template-columns:1fr}.q{flex-direction:column}.foot .pill{padding:14px 20px}}
+.timer{background:var(--chip);color:var(--pri);font-weight:800;padding:6px 12px;border-radius:99px}.top{flex-wrap:wrap}
 </style></head><body>
 <span class="petal" style="left:10%;animation-delay:0s"></span><span class="petal" style="left:35%;animation-delay:4s"></span><span class="petal" style="left:60%;animation-delay:8s"></span><span class="petal" style="left:85%;animation-delay:2s"></span>
 <header>
@@ -84,17 +85,29 @@ table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1p
 <script>
 const V=[["映画を見る","えいがをみる","Menonton film","🎬"],["音楽を聞く","おんがくをきく","Mendengarkan musik","🎧"],["本を読む","ほんをよむ","Membaca buku","📖"],["料理をする","りょうりをする","Memasak","🍳"],["旅行をする","りょこうをする","Bepergian","🧳"],["テニスをする","テニスをする","Bermain tenis","🎾"],["ゲームをする","ゲームをする","Bermain gim","🎮"],["バドミントンをする","バドミントンをする","Bermain bulu tangkis","🏸"],["野球をする","やきゅうをする","Bermain bisbol","⚾"],["おいしいものを食べる","おいしいものをたべる","Makan makanan enak","🍜"],["写真を撮る","しゃしんをとる","Memotret","📷"],["ピアノを弾く / ギターを弾く","ピアノをひく / ギターをひく","Bermain piano / gitar","🎹"],["おしゃべりをする","おしゃべりをする","Mengobrol","💬"],["寝る","ねる","Tidur","😴"],["ゴロゴロする","ゴロゴロする","Bermalas-malasan, bersantai","🛋️"]];
 const P=[["Menanyakan hobi",["趣味は 何ですか。","好きなことは 何ですか。"]],["Menjawab hobi",["趣味は + KK bentuk kamus + ことです。","Contoh: 趣味は 映画を 見ることです。"]],["Menyatakan kesukaan",["KK bentuk kamus + のが 好きです。 Contoh: 本を 読むのが 好きです。","KB + が 好きです。 Contoh: テニスが 好きです。"]],["Frekuensi dan tempat",["毎週 / たいてい + tempat + で + KB + を します。","Contoh: 毎週、体育館で バドミントンを します。"]]];
-const D=[["石川","クンさん、趣味は何ですか。"],["クン","バドミントンをすることです。<mark>毎週</mark>、体育館<mark>で</mark>バドミントンをします。"],["石川","いいですね。エコさんは？"],["エコ","アニメを見るのが好きです。<mark>たいてい</mark>、家で見ます。<mark>ゆっくりするのが好きです</mark>。"],["クン","石川さんの趣味は何ですか。"],["石川","キャッチボールが好きです。公園で野球もします。"]];
-const Q=[
-{em:"🎬",tag:"会話",lines:[["A","趣味は何ですか。"],["B","映画を見ることです。"]],q:"Dengarkan dialog. Apa hobi B?",o:["Membaca buku","Menonton film","Memasak","Tidur"],a:1,ex:"B menjawab 趣味は 映画を 見ることです (hobiku menonton film). Pola: 趣味は + kata kerja bentuk kamus + ことです.",tr:["A：趣味は何ですか。 (Apa hobimu?)","B：映画を見ることです。 (Hobiku menonton film.)"]},
-{em:"🍳",tag:"独話",lines:[["","私の趣味は料理をすることです。毎週、日曜日に家で料理をします。"]],q:"Dengarkan penutur. Apa hobinya dan di mana ia melakukannya?",o:["Memasak, di taman","Bepergian, di rumah","Memasak, di rumah","Memotret, di taman"],a:2,ex:"料理をする = memasak, dan 家で = di rumah. Partikel で menunjukkan tempat kegiatan. 毎週 = setiap minggu.",tr:["私の趣味は料理をすることです。毎週、日曜日に家で料理をします。","(Hobiku memasak. Setiap hari Minggu aku memasak di rumah.)"]},
-{em:"🎾",tag:"会話",lines:[["A","好きなことは何ですか。"],["B","テニスが好きです。たいてい、公園でします。"]],q:"Dengarkan dialog. Di mana B biasanya bermain tenis?",o:["Di gimnasium","Di rumah","Di sekolah","Di taman"],a:3,ex:"B mengatakan たいてい、公園で (biasanya di taman). 公園 = taman, 体育館 = gimnasium.",tr:["A：好きなことは何ですか。 (Apa yang kamu suka?)","B：テニスが好きです。たいてい、公園でします。 (Aku suka tenis. Biasanya main di taman.)"]},
-{em:"⚾",tag:"会話",lines:[["クン","石川さん、趣味は何ですか。"],["石川","野球が好きです。公園でキャッチボールもします。"]],q:"Dengarkan dialog. Apa yang 石川 lakukan di taman selain bisbol?",o:["Bermain lempar tangkap (キャッチボール)","Bermain bulu tangkis","Bermain piano","Memotret"],a:0,ex:"石川 menyebut 野球 (bisbol) dan 公園でキャッチボールもします (juga bermain lempar tangkap di taman).",tr:["クン：石川さん、趣味は何ですか。 (Ishikawa, apa hobimu?)","石川：野球が好きです。公園でキャッチボールもします。 (Aku suka bisbol. Aku juga main lempar tangkap di taman.)"]},
-{em:"🎹",tag:"独話",lines:[["","ピアノをひくのが好きです。"]],q:"Dengarkan penutur. Apa yang ia sukai?",o:["Mendengarkan musik","Mengobrol","Bermain gim","Bermain piano"],a:3,ex:"ピアノをひく = bermain piano. Pola: kata kerja bentuk kamus + のが 好きです (suka melakukan ...).",tr:["ピアノをひくのが好きです。 (Aku suka bermain piano.)"]}];
-const L=["A","B","C","D"],MAX=2,N=Q.length;
+const D=[["石川","クンさん、趣味は何ですか。","Ishikawa: Kun, apa hobimu?"],["クン","バドミントンをすることです。<mark>毎週</mark>、体育館<mark>で</mark>バドミントンをします。","Kun: Hobiku bermain bulu tangkis. Setiap minggu aku bermain di gimnasium."],["石川","いいですね。エコさんは？","Ishikawa: Bagus ya. Kalau Eko?"],["エコ","アニメを見るのが好きです。<mark>たいてい</mark>、家で見ます。<mark>ゆっくりするのが好きです</mark>。","Eko: Aku suka menonton anime. Biasanya menonton di rumah. Aku suka bersantai."],["クン","石川さんの趣味は何ですか。","Kun: Apa hobi Ishikawa?"],["石川","キャッチボールが好きです。公園で野球もします。","Ishikawa: Aku suka lempar tangkap. Aku juga bermain bisbol di taman."]];
+const CPM=[{t:"Menyebutkan kosakata hobi",min:8},{t:"Memahami pola kalimat hobi",min:5},{t:"Menentukan hobi dari dialog",min:10}];
+const POOL2=[
+{s:"趣味は何ですか。",q:"Dengarkan pertanyaan. Jawaban mana yang tepat?",o:["映画を見ることです。","はい、そうです。","体育館です。","毎週です。"],a:0,ex:"趣味は 何ですか (apa hobimu?) dijawab 趣味は + kata kerja bentuk kamus + ことです.",tr:"趣味は何ですか。 (Apa hobimu?)"},
+{s:"本を読むのが好きです。",q:"Apa yang disukai penutur?",o:["Membaca buku","Menonton film","Memasak","Tidur"],a:0,ex:"本を読む = membaca buku. Pola: kata kerja bentuk kamus + のが 好きです.",tr:"本を読むのが好きです。 (Aku suka membaca buku.)"},
+{s:"毎週、体育館でバドミントンをします。",q:"Di mana penutur bermain bulu tangkis, dan seberapa sering?",o:["Setiap minggu, di gimnasium","Biasanya, di taman","Setiap minggu, di rumah","Biasanya, di sekolah"],a:0,ex:"毎週 = setiap minggu, 体育館で = di gimnasium. Partikel で menunjukkan tempat kegiatan.",tr:"毎週、体育館でバドミントンをします。 (Setiap minggu aku bermain bulu tangkis di gimnasium.)"},
+{s:"好きなことは何ですか。",q:"Dengarkan pertanyaan. Jawaban mana yang tepat?",o:["テニスが好きです。","家です。","たいていです。","一人です。"],a:0,ex:"好きなことは 何ですか (apa yang kamu suka?) dijawab KB + が 好きです.",tr:"好きなことは何ですか。 (Apa yang kamu suka?)"},
+{s:"たいてい、家でゆっくりします。",q:"Kata keterangan frekuensi apa yang terdengar?",o:["Biasanya (たいてい)","Setiap minggu (毎週)","Kadang-kadang","Tidak pernah"],a:0,ex:"たいてい = biasanya. Polanya: たいてい + tempat + で + kegiatan.",tr:"たいてい、家でゆっくりします。 (Biasanya aku bersantai di rumah.)"},
+{s:"ゆっくりするのが好きです。",q:"Apa yang disukai penutur?",o:["Bersantai","Berlari","Belajar","Bekerja"],a:0,ex:"ゆっくりする = bersantai. Pola: kata kerja bentuk kamus + のが 好きです.",tr:"ゆっくりするのが好きです。 (Aku suka bersantai.)"},
+{s:"趣味は写真を撮ることです。",q:"Apa hobi penutur?",o:["Memotret","Memasak","Bepergian","Mengobrol"],a:0,ex:"写真を撮る = memotret. Pola: 趣味は + kata kerja bentuk kamus + ことです.",tr:"趣味は写真を撮ることです。 (Hobiku memotret.)"},
+{s:"ゲームが好きです。",q:"Apa yang disukai penutur?",o:["Bermain gim","Bermain tenis","Membaca buku","Tidur"],a:0,ex:"ゲーム = gim. Pola: KB + が 好きです (suka ...).",tr:"ゲームが好きです。 (Aku suka gim.)"}];
+const DT=D.map(d=>d[2]);
+const Q3=[
+{q:"Dengarkan dialog. Apa hobi KUN?",o:["Bulu tangkis (バドミントン)","Menonton anime","Bisbol","Memasak"],a:0,ex:"クン menjawab バドミントンをすることです (hobiku bermain bulu tangkis)."},
+{q:"Seberapa sering dan di mana KUN bermain bulu tangkis?",o:["Setiap minggu, di gimnasium","Biasanya, di rumah","Setiap minggu, di taman","Biasanya, di sekolah"],a:0,ex:"毎週、体育館で = setiap minggu, di gimnasium."},
+{q:"Apa hobi EKO?",o:["Bermain gim","Menonton anime (アニメを見る)","Membaca buku","Memotret"],a:1,ex:"エコ berkata アニメを見るのが好きです (aku suka menonton anime)."},
+{q:"Seberapa sering dan di mana EKO menonton anime?",o:["Setiap minggu, di gimnasium","Biasanya, di taman","Biasanya, di rumah","Setiap minggu, di rumah"],a:2,ex:"たいてい、家で = biasanya, di rumah."},
+{q:"Apa yang disukai 石川 dan di mana ia bermain bisbol?",o:["Lempar tangkap (キャッチボール), di taman","Bulu tangkis, di gimnasium","Menonton anime, di rumah","Tenis, di rumah"],a:0,ex:"石川 menyukai キャッチボール dan bermain 野球 di 公園 (taman)."}];
+const L=["A","B","C","D"],MAX=2,N=5;
 const $=id=>document.getElementById(id);
 const app=h=>{$("app").innerHTML=h;window.scrollTo(0,0)};
-let cur,score,plays,answered,res,playing=false,voice=null;
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let Q,cur,c,r,plays,answered,res=[],cnt=[],playing=false,voice=null,tm=null,tl=0;
 const TTS="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 if(!TTS)$("warn").style.display="block";
 function cp(){const u=location.href;const ok=()=>alert("Tautan disalin. Tempel di Safari atau Chrome.");if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,()=>prompt("Salin tautan ini:",u));else prompt("Salin tautan ini:",u)}
@@ -106,44 +119,58 @@ function speak(lines,done){
  stop();playing=true;let k=0;
  const go=()=>{if(!playing)return;if(k>=lines.length){playing=false;done&&done();return}
   const t=lines[k][1].replace(/<[^>]+>/g,""),s=lines[k][0],u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(voice)u.voice=voice;u.rate=.85;
-  u.pitch=(s==="A"||s==="石川")?1.25:s===""?1:.85;u.onend=()=>{k++;setTimeout(go,350)};u.onerror=()=>{k++;go()};speechSynthesis.speak(u)};
+  u.pitch=(s==="石川"||s==="A")?1.25:s===""?1:.85;u.onend=()=>{k++;setTimeout(go,350)};u.onerror=()=>{k++;go()};speechSynthesis.speak(u)};
  go();
 }
 function say(t){speak([["",t.split(" / ")[0]]])}
-function home(){stop();app(`<div class="card home"><div class="logo">🎌</div><h1 style="margin:0">趣味</h1><p style="font-size:20px;font-weight:800">“Apa Hobimu?”</p><p style="color:var(--mut)">Belajar kosakata, pola kalimat, dan dialog, lalu uji kemampuan menyimak (聴解) JLPT N5 dengan 5 soal pilihan ganda.</p><button class="pill y" onclick="vocab()">Start</button> <button class="pill w" onclick="start()">Langsung latihan 聴解</button></div>`)}
-function vocab(){stop();app(`<div class="card"><span class="chip">Kosakata Hobi · 15 kegiatan</span><p style="color:var(--mut)">Tekan 🔊, dengarkan, lalu tirukan.</p><div class="list">${V.map((w,k)=>`<div class="w"><span class="e">${w[3]}</span><div><b>${w[0]}</b><small>${w[1]} · ${w[2]}</small></div><button onclick="say(V[${k}][1])" aria-label="Dengar">🔊</button></div>`).join("")}</div></div>`)}
-function pola(){stop();app(`<div class="card"><span class="chip">Pola Kalimat · 4 kelompok</span><div style="margin-top:14px">${P.map((p,k)=>`<div class="pat"><b>${"abcd"[k]}. ${p[0]}</b><ul>${p[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>`)}
-function dialog(){stop();app(`<div class="card dl"><span class="chip">Dialog Audio</span><p style="color:var(--mut)">Putar audio dulu tanpa teks; teks muncul setelah selesai. Pola ditandai warna.</p><button class="pill y" onclick="speak(D,()=>$('tx').classList.remove('hide'))">▶ Putar dialog</button><div id="tx" class="hide" style="margin-top:16px">${D.map(d=>`<p><b>${d[0]}</b>${d[1]}</p>`).join("")}</div></div>`)}
-function start(){cur=0;score=0;res=[];render()}
+function leave(){stop();clearInterval(tm)}
+function home(){leave();app(`<div class="card home"><div class="logo">🎌</div><h1 style="margin:0">趣味</h1><p style="font-size:20px;font-weight:800">“Apa Hobimu?”</p><p style="color:var(--mut)">Belajar kosakata, pola kalimat, dan dialog, lalu kerjakan latihan menyimak (聴解) JLPT N5: <b>CPM 1, CPM 2, dan CPM 3</b>, masing-masing 5 soal pilihan ganda.</p><button class="pill y" onclick="vocab()">Start</button> <button class="pill w" onclick="start()">Langsung latihan</button></div>`)}
+function vocab(){leave();app(`<div class="card"><span class="chip">Kosakata Hobi · 15 kegiatan</span><p style="color:var(--mut)">Tekan 🔊, dengarkan, lalu tirukan.</p><div class="list">${V.map((w,k)=>`<div class="w"><span class="e">${w[3]}</span><div><b>${w[0]}</b><small>${w[1]} · ${w[2]}</small></div><button onclick="say(V[${k}][1])" aria-label="Dengar">🔊</button></div>`).join("")}</div></div>`)}
+function pola(){leave();app(`<div class="card"><span class="chip">Pola Kalimat · 4 kelompok</span><div style="margin-top:14px">${P.map((p,k)=>`<div class="pat"><b>${"abcd"[k]}. ${p[0]}</b><ul>${p[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></div>`)}
+function dialog(){leave();app(`<div class="card dl"><span class="chip">Dialog Audio</span><p style="color:var(--mut)">Putar audio dulu tanpa teks; teks muncul setelah selesai. Pola ditandai warna.</p><button class="pill y" onclick="speak(D,()=>$('tx').classList.remove('hide'))">▶ Putar dialog</button><div id="tx" class="hide" style="margin-top:16px">${D.map(d=>`<p><b>${d[0]}</b>${d[1]}</p>`).join("")}</div></div>`)}
+function build(n){
+ if(n===0)return sh(V).slice(0,5).map(w=>{const rd=w[1].split(" / ")[0],o=sh([w[2],...sh(V.filter(x=>x!==w)).slice(0,3).map(x=>x[2])]);
+  return{em:w[3],tag:"単語",au:[["",rd]],q:"Dengarkan audio. Apa arti kegiatan hobi yang disebutkan?",o,a:w[2],ex:`${w[0]}（${rd}）berarti “${w[2]}”.`,tr:[`${w[0]}（${rd}）= ${w[2]}`]}});
+ if(n===1)return sh(POOL2).slice(0,5).map(x=>({em:"✏️",tag:"文型",au:[["",x.s]],q:x.q,o:sh(x.o),a:x.o[x.a],ex:x.ex,tr:[x.tr]}));
+ return Q3.map(x=>({em:"💬",tag:"会話",au:D,q:x.q,o:sh(x.o),a:x.o[x.a],ex:x.ex,tr:D.map(d=>d[0]+"："+d[1].replace(/<[^>]+>/g,"")).concat(DT)}));
+}
+function start(){res=[];cnt=[];cpm(0)}
+function cpm(n){leave();c=n;cur=0;r=0;Q=build(n);tl=CPM[n].min*60;tm=setInterval(()=>{tl--;const e=$("tm");if(e)e.textContent=fmt(tl);if(tl<=0){clearInterval(tm);finishCpm(true)}},1000);render()}
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function render(){
  const q=Q[cur];plays=MAX;answered=false;stop();
- const dots=Q.map((_,k)=>`<span class="${k<res.length?(res[k]?"d1":"d0"):k===cur?"cur":""}"></span>`).join("");
- app(`<div class="card"><div class="top"><span class="chip">聴解 · Pilihan Ganda</span><b style="color:var(--pri)">${cur+1} <span style="color:var(--mut)">/ ${N}</span></b></div>
- <div class="bar"><i style="width:${cur/N*100}%"></i></div><div class="dots">${dots}</div><div class="score">Skor <b id="sc">${score}</b> / ${N} poin</div></div>
+ app(`<div class="card"><div class="top"><span class="chip">CPM ${c+1} · ${CPM[c].t}</span><b style="color:var(--pri)">${cur+1} <span style="color:var(--mut)">/ ${N}</span></b><span class="timer" style="margin-left:auto">⏱ <span id="tm">${fmt(tl)}</span></span></div>
+ <div class="bar"><i style="width:${cur/N*100}%"></i></div><div class="dots">${Q.map((_,k)=>`<span class="${k<cur?"d1":k===cur?"cur":""}"></span>`).join("")}</div><div class="score">Skor <b id="sc">${r}</b> / ${N} poin</div></div>
  <div class="card"><div class="q"><div class="pic">${q.em}</div><div><span class="tag">聴解 · ${q.tag}</span><h2>${q.q}</h2>
  <div class="player" id="pl"><button class="play" id="pb" onclick="play()" aria-label="Putar audio">▶</button><div class="pinfo"><b id="pt">Putar audio</b><small id="pc">Sisa putaran: ${plays}×</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
  <div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="pick(${k})"><i>${L[k]}</i><span>${o}</span></button>`).join("")}</div><div id="fb"></div></div>
- <div class="foot"><button class="pill w" onclick="if(confirm('Keluar dari latihan?'))home()">Keluar</button><button class="pill y" id="nx" disabled onclick="next()">${cur===N-1?"Lihat nilai akhir":"Soal berikutnya →"}</button></div>`);
+ <div class="foot"><button class="pill w" onclick="if(confirm('Keluar dari latihan?'))home()">Keluar</button><button class="pill y" id="nx" disabled onclick="next()">${cur===N-1?"Lihat skor CPM "+(c+1):"Soal berikutnya →"}</button></div>`);
 }
 function play(){
  if(plays<1||playing)return;plays--;const pb=$("pb");pb.disabled=true;$("pl").classList.add("on");$("pt").textContent="Sedang memutar…";$("pc").textContent=`Sisa putaran: ${plays}×`;
- speak(Q[cur].lines,()=>{$("pl").classList.remove("on");$("pt").textContent=plays?"Putar lagi":"Audio habis";pb.disabled=plays<1;pb.textContent=plays?"↻":"✓"});
+ speak(Q[cur].au,()=>{$("pl").classList.remove("on");$("pt").textContent=plays?"Putar lagi":"Audio habis";pb.disabled=plays<1;pb.textContent=plays?"↻":"✓"});
 }
 function pick(k){
  if(answered)return;answered=true;stop();$("pl").classList.remove("on");$("pb").disabled=true;
- const q=Q[cur],ok=k===q.a;res.push(ok);if(ok)score++;
- document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
- $("sc").textContent=score;
- $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><div class="t">${ok?"Benar! 🎉 +1 poin":"Kurang tepat 😅"}</div><div><b>Jawaban benar: ${L[q.a]}. ${q.o[q.a]}</b></div><div style="margin-top:6px"><b>Pembahasan:</b> ${q.ex}</div><div class="tr"><b>Transkrip</b>${q.tr.map(t=>`<p>${t}</p>`).join("")}</div></div>`;
+ const q=Q[cur],ok=q.o[k]===q.a;if(ok)r++;
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+ $("sc").textContent=r;
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><div class="t">${ok?"Benar! 🎉 +1 poin":"Kurang tepat 😅"}</div><div><b>Jawaban benar: ${L[q.o.indexOf(q.a)]}. ${q.a}</b></div><div style="margin-top:6px"><b>Pembahasan:</b> ${q.ex}</div><div class="tr"><b>Transkrip</b>${q.tr.map(t=>`<p>${t}</p>`).join("")}</div></div>`;
  $("nx").disabled=false;$("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function next(){if(cur<N-1){cur++;render()}else finish()}
-function finish(){
- const n=Math.round(score/N*100),ok=n>=75;
- app(`<div class="card res"><span class="chip">Nilai Akhir</span><div class="big">${n}</div><p style="font-size:18px;font-weight:800;margin:6px 0">${score} benar dari ${N} soal</p>
- <p>${ok?"Tuntas ✅ すごい！ Kamu hebat!":"Belum tuntas (minimal 75 / 4 benar). がんばって！"}</p>
- <table>${Q.map((q,k)=>`<tr><td>Soal ${k+1}</td><td>${res[k]?"✅ Benar":"❌ Salah"}</td><td style="color:var(--mut)">${L[q.a]}. ${q.o[q.a]}</td></tr>`).join("")}</table>
- <p style="margin-top:18px"><button class="pill y" onclick="start()">↻ Ulangi</button> <button class="pill w" onclick="home()">Beranda</button></p></div>`);
+function next(){if(cur<N-1){cur++;render()}else finishCpm(false)}
+function finishCpm(timeout){
+ stop();clearInterval(tm);cnt[c]=r;res[c]=r/N*100;const s=res[c],t=s>=75;
+ app(`<div class="card res"><span class="chip">Hasil CPM ${c+1}</span>${timeout?'<p style="color:var(--nob);font-weight:800">⏱ Waktu habis. Soal yang belum dijawab dihitung salah.</p>':""}<div class="big">${s}</div><p>${r} benar dari ${N} soal · <b>${t?"Tuntas ✅":"Belum tuntas (min. 75 / 4 benar) ❌"}</b></p>
+ <button class="pill y" onclick="${c<2?`cpm(${c+1})`:"final()"}">${c<2?`Lanjut CPM ${c+2}`:"Lihat nilai akhir"}</button> <button class="pill w" onclick="cpm(${c})">Ulangi CPM ${c+1}</button></div>`);
+}
+function final(){
+ const avg=Math.round(res.reduce((a,b)=>a+b,0)/3*10)/10,ok=avg>=75;
+ app(`<div class="card res"><span class="chip">Nilai Akhir</span><div class="big">${avg}</div><p style="font-size:18px;font-weight:800;margin:6px 0">Rata-rata CPM 1, 2, dan 3</p><p>${ok?"Tuntas ✅ すごい！ Kamu hebat!":"Belum tuntas (minimal 75). がんばって！"}</p>
+ <table>${CPM.map((m,k)=>`<tr><td>CPM ${k+1}</td><td style="color:var(--mut)">${m.t}</td><td>${cnt[k]}/5</td><td><b>${res[k]}</b></td><td>${res[k]>=75?"✅":"❌"}</td></tr>`).join("")}</table>
+ <p style="margin-top:18px"><button class="pill y" onclick="start()">↻ Ulangi semua</button> <button class="pill w" onclick="home()">Beranda</button></p></div>
+ <div class="card dl"><span class="chip">Pembahasan Dialog</span><div style="margin:12px 0">${D.map(d=>`<p><b>${d[0]}</b>${d[1]}</p>`).join("")}</div>
+ <table><tr><th>Penutur</th><th>Hobi</th><th>Frekuensi</th><th>Tempat</th></tr><tr><td>KUN</td><td>バドミントン</td><td>毎週, たいてい</td><td>体育館</td></tr><tr><td>EKO</td><td>アニメを見る</td><td>たいてい</td><td>家</td></tr><tr><td>石川</td><td>キャッチボール, 野球</td><td>–</td><td>公園</td></tr></table></div>`);
 }
 home();
 </script></body></html>
